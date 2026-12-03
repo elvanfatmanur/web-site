@@ -10,7 +10,6 @@ oluşturulduğu responsive restoran web sitesi.
 - Sepete ekleme, adet artırma/azaltma ve ürün silme
 - Ara toplam, teslimat ve genel toplam hesaplama
 - `localStorage` ile sepeti kalıcı saklama
-- Kampanya ve duyuru alanı
 - Müşteri yorumları, blog ve iletişim bölümleri
 - Mobil uyumlu açılır menü, arama ve mini sepet
 

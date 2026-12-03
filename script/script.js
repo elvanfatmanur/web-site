@@ -135,14 +135,14 @@ function productCard(product) {
 
     return `
         <article class="product-card" data-product-id="${escapeHTML(product.id)}">
-            <div class="product-card__media">
+            <div class="product-media">
                 <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" />
-                <span class="product-card__badge">${escapeHTML(product.category)}</span>
+                <span class="product-badge">${escapeHTML(product.category)}</span>
             </div>
-            <div class="product-card__body">
+            <div class="product-body">
                 <h3>${escapeHTML(product.name)}</h3>
-                <p class="product-card__description">${escapeHTML(product.description)}</p>
-                <div class="product-card__price">
+                <p class="product-description">${escapeHTML(product.description)}</p>
+                <div class="product-price">
                     <strong>${formatPrice(product.price)}</strong>
                     ${oldPrice}
                 </div>
@@ -492,8 +492,7 @@ contactForm.addEventListener("submit", (event) => {
     const record = { name, email, phone, createdAt: new Date().toISOString() };
 
     try {
-        const id = crypto.getRandomValues(new Uint32Array(4)).join("-");
-        localStorage.setItem("restaurant.contact." + id, JSON.stringify(record));
+        localStorage.setItem("restaurant.contact." + Date.now(), JSON.stringify(record));
     } catch {
         contactStatus.textContent = "Bilgiler tarayıcıya kaydedilemedi.";
         return;
