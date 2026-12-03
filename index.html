@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Restoran Web Sitesi</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="styles/styles.css">
+
+  </head>
+  <body>
+    <!--! header section start -->
+      <header class="header">
+        <a href="#home" class="logo">
+            <img src="images/logo.png" alt="Ana sayfa">
+        </a>
+        <nav class="navbar" id="main-nav" aria-label="Ana menü">
+            <a href="#home" class="active" aria-current="location">Ana Sayfa</a>
+            <a href="#menu" >Menü</a>
+            <a href="#products" >Ürünler</a>
+            <a href="#about" >Hakkımızda</a>
+            <a href="#review" >Yorumlar</a>
+            <a href="#contact" >İletişim</a>
+            <a href="#blogs" >Blog</a>
+        </nav>
+
+        <div class="buttons">
+            <button type="button" id="search-btn" aria-label="Arama" aria-controls="header-search" aria-expanded="false">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="cart-btn" aria-label="Sepet" aria-controls="header-cart" aria-expanded="false">
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                <span class="cart-count" id="cart-count" hidden>0</span>
+            </button>
+             <button type="button" id="menu-btn" aria-label="Menü" aria-controls="main-nav" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <form class="search-form" id="header-search" role="search">
+          <input type="search" 
+          class="search-input" 
+          id="search-box" 
+          aria-label="Aranacak kelime"
+          placeholder="Ürün ara..."
+          autocomplete="off"
+          />
+          <button type="submit" class="search-submit" aria-label="Ürün ara">
+            <i class="fas fa-search" aria-hidden="true"></i>
+          </button>
+        </form>
+        
+        <div class="cart-items-container" id="header-cart">
+          <div class="cart-items" id="cart-items" aria-live="polite"></div>
+          <div class="cart-summary" id="cart-summary">
+            <div><span>Ara Toplam</span><strong id="cart-subtotal">₺0,00</strong></div>
+            <div><span>Teslimat</span><strong id="cart-delivery">₺0,00</strong></div>
+            <div class="cart-total"><span>Genel Toplam</span><strong id="cart-total">₺0,00</strong></div>
+          </div>
+          <div class="cart-actions">
+            <a href="#contact" class="btn">Siparişi tamamla</a>
+            <button type="button" class="btn btn-clear" id="cart-clear">Sepeti temizle</button>
+          </div>
+        </div>
+    </header>
+     <!--! header section end -->
+
+     <!--! home section start -->
+     <section  class="home" id="home"> 
+        <div class="content">
+     <h3>Hızlı eve teslimat</h3>
+     <p>
+        Sıcacık, taze ve nefis pizza.
+    </p>
+    <a href="#menu" class="btn">Şimdi sipariş ver</a>
+    </div>
+    </section>
+      <!--! home section end -->
+
+      <!--! campaign section start -->
+      <section class="campaign" aria-labelledby="campaign-title">
+        <div class="campaign-grid">
+          <article class="campaign-card campaign-card--main">
+            <span class="campaign-badge">Haftanın kampanyası</span>
+            <h2 id="campaign-title">2 Pizza Alana 1 Ayran Bizden</h2>
+            <p>
+              Hafta içi 14.00 – 18.00 arasında geçerlidir. Menüden iki pizza seçin,
+              ayranınız bizden olsun.
+            </p>
+            <a href="#menu" class="btn">Kampanyayı keşfet</a>
+            <i class="fas fa-pizza-slice campaign-icon" aria-hidden="true"></i>
+          </article>
+
+          <article class="campaign-card campaign-card--small">
+            <i class="fas fa-truck-fast" aria-hidden="true"></i>
+            <div>
+              <h3>Ücretsiz teslimat</h3>
+              <p>300 TL ve üzeri siparişlerde teslimat ücreti alınmaz.</p>
+            </div>
+          </article>
+
+          <article class="campaign-card campaign-card--small">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <div>
+              <h3>Öğrenci indirimi</h3>
+              <p>Öğrenci kimliğini gösteren misafirlerimize %10 indirim.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!--! campaign section end -->
+
+        <!--! menü section start-->
+        <section class="menü" id="menu">
+            <h1 class="heading">Menümüz</h1>
+            <div class="catalog-toolbar">
+              <form class="catalog-search" id="menu-search-form" role="search">
+                <input type="search"
+                  class="search-input"
+                  id="product-search"
+                  placeholder="Ürün adı, kategori veya içerik ara..."
+                  aria-label="Menüde ürün ara"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-search">
+                  <i class="fas fa-search" aria-hidden="true"></i> Ara
+                </button>
+              </form>
+              <div class="category-filters" id="category-filters" role="group" aria-label="Ürün kategorileri"></div>
+            </div>
+            <p class="catalog-status" id="catalog-status" role="status"></p>
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+        <!--! menü section end-->
+
+         <!--! products section start-->
+         <section class="products" id="products">
+          <h1 class="heading">Ürünlerimiz</h1>
+          <p class="section-note">Öne çıkan lezzetlerimizi keşfedin. Tüm ürünler ve kategoriler için menüye göz atabilirsiniz.</p>
+          <div class="product-grid product-grid--featured" id="featured-grid"></div>
+          <a href="#menu" class="btn section-cta">Tüm menüyü gör</a>
+         </section>
+          <!--! products section end-->
+
+        <!--! About section start-->
+           <section class="about" id="about">
+                <h1 class="heading">Hakkımızda</h1>
+                <div class="row">
+                  <div class="image">
+                    <img src="images/about.png" alt="Hakkımızda">
+                  </div>
+                  <div class="content">
+                    <h3>Bir Hayalle Başlayan Hikayemiz...</h3>
+                    <p>
+                      2020 yılında açılan mekanımız, çocukluk hayalimizdi. En güzel günlere
+                      ve en güzel insanlara hizmet etmek için açıldı. Zengin ve lezzetli menümüzle
+                      siz değerli misafirlerimizi tanıştırmanın gururunu yaşadık, yaşıyoruz ve yaşamaya devam edeceğiz.
+                    </p>
+                    <a href="#" class="btn">Daha fazla bilgi al</a>
+                  </div>
+                </div>
+           </section>
+              
+        <!--! About section end-->
+
+        <!--! review section start-->
+        <section class="review" id="review">
+        <h1 class="heading">Müşteri Yorumları</h1>
+        <div class="box-container">
+          <div class="box">
+            <img src="images/yorum.jfif" alt="Alıntı">
+            <p>
+              Bu güzel mekan ve yemekler için teşekkür ederiz.
+              Her zaman geliyoruz ve geleceğiz. İlgi ve alaka
+              için ayrıca teşekkür ederiz.
+            </p>
+            <img src="images/avatar.png" alt="Müşteri fotoğrafı" class="user">
+            <h3> Merve Demir</h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <div class="box">
+            <img src="images/yorum.jfif" alt="Alıntı">
+            <p>
+              Bu güzel mekan ve yemekler için teşekkür ederiz.
+              Her zaman geliyoruz ve geleceğiz. İlgi ve alaka
+              için ayrıca teşekkür ederiz.
+            </p>
+            <img src="images/avatar.png" alt="Müşteri fotoğrafı" class="user">
+            <h3> Defne Kaya</h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <div class="box">
+            <img src="images/yorum.jfif" alt="Alıntı">
+            <p>
+              Bu güzel mekan ve yemekler için teşekkür ederiz.
+              Her zaman geliyoruz ve geleceğiz. İlgi ve alaka
+              için ayrıca teşekkür ederiz.
+            </p>
+            <img src="images/avatar.png" alt="Müşteri fotoğrafı" class="user">
+            <h3> İrem Çelik </h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+        </div>
+        </section>
+         <!--! review section end-->
+
+
+          <!--! contact section start--> 
+          <section class="contact" id="contact">
+            <h1 class="heading">İletişim</h1>
+            <div class="row">
+              <iframe
+               class="map"
+               title="Restoranın konumu"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12037.849355292086!2d28.974791956110277!3d41.03701747684848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8ca058b28c20b6c3!2zVGFrc2ltIE1leWRhbsSxLCBLb2NhdGVwZSwgMzQ0MzUgQmV5b8SfbHUvxLBzdGFuYnVs!5e0!3m2!1str!2str!4v1795463191347!5m2!1str!2str" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+              <form id="contact-form" method="post">
+                <h3>Bizimle iletişime geçin</h3>
+                <div class="inputbox">
+                  <i class="fas fa-user" aria-hidden="true"></i>
+                  <input type="text" name="name" placeholder="Ad Soyad" aria-label="Ad Soyad" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="inputbox">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <input type="email" name="email" placeholder="E-posta" aria-label="E-posta" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="inputbox">
+                  <i class="fas fa-phone" aria-hidden="true"></i>
+                  <input type="tel" name="phone" placeholder="Telefon" aria-label="Telefon" autocomplete="tel" maxlength="30" required>
+                </div>
+                <button type="submit" class="btn">Kaydet</button>
+                <p id="contact-status" role="status"></p>
+              </form>
+            </div>
+
+            <div class="contact-info">
+              <article class="contact-info__item">
+                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                <div>
+                  <h3>Adres</h3>
+                  <p>Kocatepe Mah. Taksim Meydanı No:1, Beyoğlu / İstanbul</p>
+                </div>
+              </article>
+
+              <article class="contact-info__item">
+                <i class="fas fa-phone" aria-hidden="true"></i>
+                <div>
+                  <h3>Telefon</h3>
+                  <p><a href="tel:+902125555555">+90 212 555 55 55</a></p>
+                </div>
+              </article>
+
+              <article class="contact-info__item">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <div>
+                  <h3>E-posta</h3>
+                  <p><a href="mailto:info@restoran.com">info@restoran.com</a></p>
+                </div>
+              </article>
+
+              <article class="contact-info__item">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                <div>
+                  <h3>Çalışma saatleri</h3>
+                  <p>Her gün 10.00 – 23.00</p>
+                </div>
+              </article>
+            </div>
+          </section>
+         <!--! contact section end-->   
+
+          <!--! blogs section start-->  
+          <section class="blogs" id="blogs">
+              <h1 class="heading">Blog</h1>
+              <div class="box-container">
+                <div class="box">
+                  <div class="image">
+                      <img src="images/blog.png" alt="Blog yazısı"/>
+                  </div>
+                  <div class="content">
+                    <a href="#" class="tittle">Evde hamburger nasıl yapılır?</a>
+                    <span>Yönetici tarafından / 10 Mayıs 2020</span>
+                    <p>
+                      Hamburger tarifinin püf noktalarını keşfedin.
+                    </p>
+                    <a href="#" class="btn">Devamını oku</a>
+                  </div>
+                 </div>
+
+                 <div class="box">
+                  <div class="image">
+                      <img src="images/blog2.png" alt="Blog yazısı"/>
+                  </div>
+                  <div class="content">
+                    <a href="#" class="tittle">Evde hamburger nasıl yapılır?</a>
+                    <span>Yönetici tarafından / 10 Mayıs 2020</span>
+                    <p>
+                      Hamburger tarifinin püf noktalarını keşfedin.
+                    </p>
+                    <a href="#" class="btn">Devamını oku</a>
+                  </div>
+                 </div>
+
+                 <div class="box">
+                  <div class="image">
+                      <img src="images/ssssssssss.png" alt="Blog yazısı"/>
+                  </div>
+                  <div class="content">
+                    <a href="#" class="tittle">Evde hamburger nasıl yapılır?</a>
+                    <span>Yönetici tarafından / 10 Mayıs 2020</span>
+                    <p>
+                      Hamburger tarifinin püf noktalarını keşfedin.
+                    </p>
+                    <a href="#" class="btn">Devamını oku</a>
+                  </div>
+                 </div>
+              </div>
+          </section>
+         <!--! blog section end--> 
+
+           <!--! footer section start-->
+           <section class="footer">
+            <form class="search" id="footer-search-form" role="search">
+              <input type="search" 
+              class="search-input" id="footer-search" placeholder="Ürün ara..." aria-label="Ürün ara">
+              <button type="submit" class="btn  btn-primary">Ara</button>
+            </form>
+            <div class="share">
+              <a href="#" class="fab fa-facebook" aria-label="Facebook"></a>
+              <a href="#" class="fab fa-twitter" aria-label="Twitter"></a>
+              <a href="#" class="fab fa-instagram" aria-label="Instagram"></a>
+              <a href="#" class="fab fa-linkedin" aria-label="LinkedIn"></a>
+              <a href="#" class="fab fa-pinterest" aria-label="Pinterest"></a>
+            </div>
+
+            <div class="links">
+            <a href="#home" class="active" aria-current="location">Ana Sayfa</a>
+            <a href="#menu">Menü</a>
+            <a href="#products">Ürünler</a>
+            <a href="#about">Hakkımızda</a>
+            <a href="#review">Yorumlar</a>
+            <a href="#contact">İletişim</a>
+            <a href="#blogs">Blog</a>
+            </div>
+
+            <div class="credit">
+              Hazırlayan: <span>Fatma Nur Atak</span> / Tüm hakları saklıdır.
+            </div>
+           </section> 
+         <!--! footer section end--> 
+
+         <script src="script/products.js"></script>
+         <script src="script/script.js"></script>
+  </body>
+</html>

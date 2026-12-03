@@ -1,0 +1,7 @@
+.vscode/
+__pycache__/
+data/
+*.sqlite3
+*.pyc
+.DS_Store
+Thumbs.db
