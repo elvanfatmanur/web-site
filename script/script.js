@@ -1,4 +1,4 @@
-const header = document.querySelector(".header");
+﻿const header = document.querySelector(".header");
 const navbar = document.querySelector("#main-nav");
 const mobileMenu = window.matchMedia("(max-width: 768px)");
 const panels = Array.from(header.querySelectorAll("button[aria-controls]"), (button) => ({
@@ -442,6 +442,29 @@ if (cartPanelEntry) {
 }
 
 renderCart();
+
+const blogSection = document.querySelector(".blogs");
+if (blogSection) {
+    blogSection.addEventListener("click", (event) => {
+        const btn = event.target.closest(".blog-toggle");
+        if (!btn) return;
+
+        const content = btn.closest(".content");
+        const more = content ? content.querySelector(".more-text") : null;
+        if (!more) return;
+
+        const isOpen = !more.hasAttribute("hidden");
+        if (isOpen) {
+            more.setAttribute("hidden", "");
+            btn.textContent = "Devamını oku";
+            btn.setAttribute("aria-expanded", "false");
+        } else {
+            more.removeAttribute("hidden");
+            btn.textContent = "Daha az göster";
+            btn.setAttribute("aria-expanded", "true");
+        }
+    });
+}
 
 const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
