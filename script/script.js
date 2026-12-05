@@ -83,7 +83,6 @@ window.addEventListener("resize", updateCurrentSection);
 window.addEventListener("load", updateCurrentSection);
 updateCurrentSection();
 
-/*! product catalog start */
 const productCatalog = Array.isArray(window.RESTAURANT_PRODUCTS) ? window.RESTAURANT_PRODUCTS : [];
 const productGrid = document.querySelector("#product-grid");
 const featuredGrid = document.querySelector("#featured-grid");
@@ -269,19 +268,12 @@ if (productGrid && categoryFilters) {
 }
 
 renderFeaturedProducts();
-/*! product catalog end */
-
-/*! cart start */
 const cartItems = document.querySelector("#cart-items");
 const cartButton = document.querySelector("#cart-btn");
 const cartCount = document.querySelector("#cart-count");
-const cartSubtotal = document.querySelector("#cart-subtotal");
-const cartDelivery = document.querySelector("#cart-delivery");
 const cartTotal = document.querySelector("#cart-total");
 const cartClear = document.querySelector("#cart-clear");
 const CART_STORAGE_KEY = "restaurant.cart.v1";
-const DELIVERY_FEE = 29.9;
-const FREE_DELIVERY_THRESHOLD = 300;
 
 function loadCart() {
     try {
@@ -312,25 +304,24 @@ function saveCart() {
     try {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch {
-        // Storage kapalıysa sepet yalnızca bu sayfa açıkken çalışır.
+        // localStorage kapalıysa sepet kaydedilmez
     }
 }
 
 function getCartTotals() {
-    const subtotal = cart.reduce((sum, item) => {
+    const total = cart.reduce((sum, item) => {
         const product = getProduct(item.id);
         return product ? sum + product.price * item.quantity : sum;
     }, 0);
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const delivery = subtotal > 0 && subtotal < FREE_DELIVERY_THRESHOLD ? DELIVERY_FEE : 0;
 
-    return { subtotal, count, delivery, total: subtotal + delivery };
+    return { total, count };
 }
 
 function renderCart() {
     if (!cartItems) return;
 
-    const { subtotal, count, delivery, total } = getCartTotals();
+    const { total, count } = getCartTotals();
 
     if (cart.length === 0) {
         cartItems.innerHTML = '<p class="cart-empty">Sepetiniz boş. Menüden lezzetli bir şeyler ekleyin.</p>';
@@ -371,12 +362,6 @@ function renderCart() {
         cartButton.setAttribute("aria-label", count ? `Sepet, ${count} ürün` : "Sepet");
     }
 
-    if (cartSubtotal) cartSubtotal.textContent = formatPrice(subtotal);
-    if (cartDelivery) {
-        cartDelivery.textContent = delivery === 0
-            ? (subtotal > 0 ? "Ücretsiz" : formatPrice(0))
-            : formatPrice(delivery);
-    }
     if (cartTotal) cartTotal.textContent = formatPrice(total);
     if (cartClear) cartClear.disabled = cart.length === 0;
 }
@@ -457,7 +442,6 @@ if (cartPanelEntry) {
 }
 
 renderCart();
-/*! cart end */
 
 const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
