@@ -54,7 +54,7 @@ navbar.addEventListener("click", (event) => {
     }
 });
 
-const navigationLinks = document.querySelectorAll(".navbar a, .footer .links a");
+const navigationLinks = document.querySelectorAll(".navbar a");
 const sections = Array.from(navbar.querySelectorAll("a"), (link) => document.querySelector(link.hash));
 let currentSection;
 
